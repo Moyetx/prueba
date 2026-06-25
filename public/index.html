@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monopoly Multijugador</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Pantalla de inicio / lobby -->
+  <div id="lobby" class="screen">
+    <div class="lobby-card">
+      <h1>🎲 Monopoly</h1>
+      <p class="subtitle">Para 4 jugadores · local o en red (WebSockets)</p>
+
+      <label>Tu nombre
+        <input id="nameInput" type="text" maxlength="14" placeholder="Escribe tu nombre" />
+      </label>
+
+      <div class="lobby-actions">
+        <button id="createBtn" class="btn primary">Crear partida</button>
+        <div class="join-row">
+          <input id="roomInput" type="text" maxlength="4" placeholder="CÓDIGO" />
+          <button id="joinBtn" class="btn">Unirse</button>
+        </div>
+      </div>
+
+      <div id="roomInfo" class="hidden">
+        <p>Código de sala: <strong id="roomCode"></strong></p>
+        <p class="hint">Comparte este código con los demás. Para jugar en red, comparte
+          también la IP del equipo que ejecuta el servidor.</p>
+
+        <div id="playerList" class="player-list"></div>
+
+        <div class="local-add">
+          <input id="localNameInput" type="text" maxlength="14" placeholder="Nombre jugador local" />
+          <button id="addLocalBtn" class="btn small">+ Añadir jugador local (hotseat)</button>
+        </div>
+        <p class="hint">Usa "jugador local" para que varias personas jueguen en este mismo
+          dispositivo por turnos.</p>
+
+        <button id="startBtn" class="btn primary">Empezar partida</button>
+      </div>
+
+      <p id="lobbyError" class="error"></p>
+    </div>
+  </div>
+
+  <!-- Pantalla de juego -->
+  <div id="game" class="screen hidden">
+    <div class="game-layout">
+      <div class="board-wrap">
+        <div id="board" class="board"></div>
+      </div>
+
+      <aside class="sidebar">
+        <div id="players" class="players-panel"></div>
+
+        <div id="turnPanel" class="turn-panel">
+          <div id="turnInfo" class="turn-info"></div>
+          <div id="dice" class="dice"></div>
+          <div id="controls" class="controls"></div>
+          <div id="cardBox" class="card-box hidden"></div>
+        </div>
+
+        <div class="manage" id="managePanel">
+          <h3>Mis propiedades</h3>
+          <div id="myProps" class="my-props"></div>
+        </div>
+
+        <div class="log-wrap">
+          <h3>Registro</h3>
+          <div id="log" class="log"></div>
+        </div>
+
+        <div class="chat-wrap">
+          <div id="chat" class="chat"></div>
+          <div class="chat-input">
+            <input id="chatInput" type="text" maxlength="200" placeholder="Mensaje..." />
+            <button id="chatBtn" class="btn small">Enviar</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="banner" class="banner hidden"></div>
+  </div>
+
+  <script src="board-data.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0e1726;
+  --panel: #16223a;
+  --panel2: #1e2d4a;
+  --accent: #f5c542;
+  --accent2: #2a9d8f;
+  --text: #e8eef7;
+  --muted: #93a3bd;
+  --board-bg: #cfe8d8;
+  --danger: #e1342c;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: radial-gradient(circle at top, #1b2a47, var(--bg));
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.screen { min-height: 100vh; }
+.hidden { display: none !important; }
+
+/* ---------- Lobby ---------- */
+#lobby { display: flex; align-items: center; justify-content: center; padding: 20px; }
+.lobby-card {
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 32px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+.lobby-card h1 { font-size: 2.4rem; text-align: center; }
+.subtitle { text-align: center; color: var(--muted); margin-bottom: 24px; }
+.lobby-card label { display: block; margin-bottom: 16px; color: var(--muted); font-size: .9rem; }
+input[type=text] {
+  width: 100%;
+  padding: 11px 13px;
+  margin-top: 6px;
+  border-radius: 9px;
+  border: 1px solid #2e3f60;
+  background: var(--panel2);
+  color: var(--text);
+  font-size: 1rem;
+}
+.lobby-actions { display: flex; flex-direction: column; gap: 12px; }
+.join-row { display: flex; gap: 8px; }
+.join-row input { margin-top: 0; text-transform: uppercase; }
+
+.btn {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 9px;
+  background: var(--panel2);
+  color: var(--text);
+  font-size: .95rem;
+  cursor: pointer;
+  transition: .15s;
+  font-weight: 600;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.2); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn.primary { background: var(--accent); color: #1a1a1a; }
+.btn.small { padding: 7px 11px; font-size: .82rem; }
+
+#roomInfo { margin-top: 24px; border-top: 1px solid #2e3f60; padding-top: 18px; }
+#roomCode { color: var(--accent); font-size: 1.4rem; letter-spacing: 2px; }
+.hint { color: var(--muted); font-size: .8rem; margin: 8px 0; }
+.player-list { margin: 14px 0; }
+.player-list h3 { font-size: .95rem; margin-bottom: 8px; }
+.lobby-player { padding: 6px 10px; background: var(--panel2); border-radius: 7px; margin-bottom: 5px; }
+.local-add { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+.local-add input { flex: 1; margin-top: 0; min-width: 140px; }
+#startBtn { width: 100%; margin-top: 10px; }
+.error { color: var(--danger); margin-top: 12px; min-height: 18px; font-size: .9rem; }
+
+/* ---------- Juego ---------- */
+.game-layout { display: flex; gap: 18px; padding: 16px; align-items: flex-start; }
+.board-wrap { flex: 1; min-width: 0; display: flex; justify-content: center; }
+
+.board {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(9, 1fr) 1.4fr;
+  grid-template-rows: 1.4fr repeat(9, 1fr) 1.4fr;
+  width: min(82vh, 820px);
+  height: min(82vh, 820px);
+  background: var(--board-bg);
+  border: 3px solid #0a3d2c;
+  border-radius: 8px;
+  gap: 1px;
+}
+
+.cell {
+  background: #eef7f0;
+  position: relative;
+  font-size: .58rem;
+  padding: 2px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: #1a1a1a;
+}
+.cell.corner { font-weight: 700; align-items: center; justify-content: center; text-align: center; font-size: .62rem; }
+.color-bar { height: 16%; min-height: 11px; width: 100%; margin: -2px -2px 2px -2px; width: calc(100% + 4px); }
+.cell-name { line-height: 1.05; font-weight: 600; }
+.cell-price { color: #555; margin-top: auto; font-size: .55rem; }
+
+.houses { font-size: .6rem; }
+.owner-flag {
+  position: absolute; top: 2px; right: 2px;
+  font-size: .7rem;
+  background: rgba(255,255,255,.7); border-radius: 4px; padding: 0 2px;
+}
+.mortgaged { position: absolute; bottom: 2px; right: 2px; font-size: .5rem; color: var(--danger); font-weight: 700; }
+
+.tokens { position: absolute; bottom: 1px; left: 1px; display: flex; flex-wrap: wrap; gap: 1px; }
+.token { font-size: .85rem; line-height: 1; }
+.token.active { filter: drop-shadow(0 0 4px var(--accent)); transform: scale(1.2); }
+
+.center {
+  grid-row: 2 / 11;
+  grid-column: 2 / 11;
+  background: var(--board-bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transform: rotate(-45deg);
+}
+.center-title { font-size: 2.6rem; font-weight: 800; color: #0a3d2c; letter-spacing: 3px; }
+.center-room { color: #2a9d8f; font-weight: 700; margin-top: 6px; }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: 340px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+.sidebar h3 { font-size: .9rem; margin-bottom: 8px; color: var(--muted); }
+
+.players-panel { display: flex; flex-direction: column; gap: 6px; }
+.pcard {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--panel); padding: 8px 11px; border-radius: 9px;
+  border: 2px solid transparent;
+}
+.pcard.active { border-color: var(--accent); }
+.pcard.bankrupt { opacity: .45; }
+.ptoken { font-size: 1.2rem; }
+.pname { flex: 1; font-size: .9rem; }
+.pname em { color: var(--accent2); font-style: normal; font-size: .75rem; }
+.pmoney { font-weight: 700; color: var(--accent); }
+
+.turn-panel { background: var(--panel); border-radius: 11px; padding: 14px; }
+.turn-info { font-size: 1rem; margin-bottom: 10px; }
+.your-turn { color: var(--accent); font-weight: 700; }
+.dice { display: flex; gap: 8px; justify-content: center; margin: 6px 0; }
+.die { font-size: 2.6rem; line-height: 1; }
+.controls { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.action-btn { width: 100%; }
+.wait { color: var(--muted); text-align: center; font-style: italic; }
+.debt { color: var(--danger); font-size: .82rem; }
+
+.card-box { background: var(--panel2); border-radius: 9px; padding: 12px; margin-top: 10px; border-left: 4px solid var(--accent); }
+.card-kind { font-weight: 700; margin-bottom: 5px; }
+.card-text { font-size: .88rem; color: var(--text); }
+
+.manage { background: var(--panel); border-radius: 11px; padding: 14px; }
+.my-props { display: flex; flex-direction: column; gap: 5px; max-height: 200px; overflow-y: auto; }
+.prop-row { display: flex; align-items: center; gap: 6px; font-size: .82rem; }
+.prop-name { flex: 1; display: flex; align-items: center; gap: 4px; }
+.prop-name em { color: var(--danger); font-style: normal; }
+.dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+.prop-actions { display: flex; gap: 4px; }
+.mini { padding: 3px 6px; font-size: .72rem; border: none; border-radius: 5px; background: var(--panel2); color: var(--text); cursor: pointer; }
+.mini:disabled { opacity: .35; cursor: not-allowed; }
+.mini:hover:not(:disabled) { background: var(--accent2); }
+
+.log-wrap { background: var(--panel); border-radius: 11px; padding: 14px; }
+.log { max-height: 160px; overflow-y: auto; font-size: .8rem; }
+.log-line { padding: 3px 0; border-bottom: 1px solid #243352; color: var(--muted); }
+
+.chat-wrap { background: var(--panel); border-radius: 11px; padding: 14px; }
+.chat { max-height: 120px; overflow-y: auto; font-size: .82rem; margin-bottom: 8px; }
+.chat-line { padding: 2px 0; }
+.chat-line strong { color: var(--accent2); }
+.chat-input { display: flex; gap: 6px; }
+.chat-input input { margin-top: 0; }
+
+.banner { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: flex; align-items: center; justify-content: center; z-index: 100; }
+.banner-inner { background: var(--panel); padding: 40px 60px; border-radius: 18px; text-align: center; font-size: 2rem; font-weight: 800; }
+.banner-inner button { margin-top: 20px; font-size: 1rem; }
+
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--danger); color: #fff; padding: 12px 20px; border-radius: 9px;
+  z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,.4); font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  .game-layout { flex-direction: column; align-items: center; }
+  .sidebar { width: min(820px, 100%); max-height: none; }
+  .board { width: min(94vw, 620px); height: min(94vw, 620px); }
+}

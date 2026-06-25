@@ -1,0 +1,20 @@
+{
+  "name": "monopoly-multiplayer",
+  "version": "1.0.0",
+  "description": "Juego tipo Monopoly para 4 jugadores, jugable en local o en red mediante WebSockets",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "monopoly",
+    "game",
+    "websocket",
+    "multiplayer"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
