@@ -1,0 +1,16 @@
+{
+  "block.mudcraft.muddy_dirt": "Tierra enlodada",
+  "block.mudcraft.wet_mud": "Lodo húmedo",
+  "block.mudcraft.dried_mud": "Lodo seco",
+  "block.mudcraft.adobe_bricks": "Ladrillos de adobe",
+  "block.mudcraft.mud_splat": "Salpicadura de lodo",
+  "item.mudcraft.muddy_dirt": "Tierra enlodada",
+  "item.mudcraft.wet_mud": "Lodo húmedo",
+  "item.mudcraft.dried_mud": "Lodo seco",
+  "item.mudcraft.adobe_bricks": "Ladrillos de adobe",
+  "item.mudcraft.mud_ball": "Bola de lodo",
+  "item.mudcraft.adobe_brick": "Ladrillo de adobe",
+  "effect.mudcraft.muddy": "Enlodado",
+  "entity.mudcraft.mud_ball": "Bola de lodo",
+  "itemGroup.mudcraft.main": "Mudcraft"
+}

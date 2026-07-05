@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=down":  { "model": "mudcraft:block/mud_splat" },
+    "facing=up":    { "model": "mudcraft:block/mud_splat", "x": 180 },
+    "facing=north": { "model": "mudcraft:block/mud_splat", "x": 90 },
+    "facing=south": { "model": "mudcraft:block/mud_splat", "x": 90, "y": 180 },
+    "facing=east":  { "model": "mudcraft:block/mud_splat", "x": 90, "y": 90 },
+    "facing=west":  { "model": "mudcraft:block/mud_splat", "x": 90, "y": 270 }
+  }
+}

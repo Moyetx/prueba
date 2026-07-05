@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [ "mudcraft:wet_mud", "minecraft:wheat" ],
+  "result": { "id": "minecraft:packed_mud" }
+}

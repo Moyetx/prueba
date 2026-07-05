@@ -1,0 +1,26 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.74'
+}
+
+version = '1.0.0+mc1.21.4'
+group = 'com.mudcraft'
+base { archivesName = 'mudcraft-neoforge' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets.main.java.srcDir '../shared/src'
+sourceSets.main.resources.srcDir '../shared/resources'
+
+neoForge {
+    version = project.neo_version
+    mods {
+        mudcraft {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

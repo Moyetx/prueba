@@ -1,3 +1,7 @@
 node_modules/
 *.log
 _wstest.mjs
+.gradle/
+build/
+mudcraft/**/build/
+mudcraft/**/.gradle/

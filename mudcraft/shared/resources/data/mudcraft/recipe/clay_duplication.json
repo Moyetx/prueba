@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [ "mudcraft:mud_ball", "minecraft:clay_ball" ],
+  "result": { "id": "minecraft:clay_ball", "count": 2 }
+}

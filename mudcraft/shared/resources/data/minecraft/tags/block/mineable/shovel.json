@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "mudcraft:muddy_dirt",
+    "mudcraft:wet_mud",
+    "mudcraft:dried_mud",
+    "mudcraft:mud_splat"
+  ]
+}

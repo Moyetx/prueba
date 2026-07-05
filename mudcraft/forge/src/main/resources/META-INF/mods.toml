@@ -1,0 +1,30 @@
+modLoader="javafml"
+loaderVersion="[54,)"
+license="MIT"
+issueTrackerURL="https://github.com/Moyetx/prueba/issues"
+
+[[mods]]
+modId="mudcraft"
+version="1.0.0"
+displayName="Mudcraft"
+logoFile="icon.png"
+authors="Moyetx"
+description='''
+Cuando llueve durante mucho tiempo, la tierra se convierte en lodo:
+te ralentiza, te ensucia la skin y puedes recolectarlo, lanzarlo,
+secarlo y construir con el.
+'''
+
+[[dependencies.mudcraft]]
+modId="forge"
+mandatory=true
+versionRange="[54,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.mudcraft]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.21.4,1.21.5)"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.mudcraft.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "PlayerRenderStateMixin",
+    "PlayerRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
