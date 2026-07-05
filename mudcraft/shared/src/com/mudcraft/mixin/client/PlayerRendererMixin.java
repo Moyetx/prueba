@@ -9,7 +9,7 @@ import com.mudcraft.MudRegistry;
 import com.mudcraft.client.MuddyRenderState;
 
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.entity.PlayerRenderer;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.entity.state.PlayerRenderState;
 
 @Mixin(PlayerRenderer.class)

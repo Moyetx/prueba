@@ -3,7 +3,7 @@ package com.mudcraft.forge;
 import com.mudcraft.MudRegistry;
 import com.mudcraft.client.MudStainsLayer;
 
-import net.minecraft.client.renderer.entity.PlayerRenderer;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraftforge.api.distmarker.Dist;
