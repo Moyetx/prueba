@@ -1,11 +1,12 @@
 package com.mudcraft.forge;
 
+import java.lang.reflect.Method;
+
 import com.mudcraft.MudRegistry;
 import com.mudcraft.client.MudStainsLayer;
 
-import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -19,11 +20,32 @@ public final class MudcraftForgeClient {
         event.registerEntityRenderer(MudRegistry.MUD_BALL_ENTITY.get(), ThrownItemRenderer::new);
     }
 
+    /**
+     * Añade la capa de manchas a los renderers de jugador. El accessor del
+     * renderer de skins cambia de nombre entre versiones de la API de Forge
+     * (getSkin / getPlayerSkin), así que se resuelve por reflexión.
+     */
     @SubscribeEvent
     public static void addLayers(EntityRenderersEvent.AddLayers event) {
-        for (PlayerSkin.Model skin : event.getSkins()) {
-            if (event.getSkin(skin) instanceof PlayerRenderer renderer) {
-                renderer.addLayer(new MudStainsLayer(renderer));
+        Method accessor = null;
+        for (Method method : event.getClass().getMethods()) {
+            String name = method.getName();
+            if ((name.equals("getSkin") || name.equals("getPlayerSkin") || name.equals("getRenderer"))
+                    && method.getParameterCount() == 1) {
+                accessor = method;
+                break;
+            }
+        }
+        if (accessor == null) {
+            return; // API desconocida: el mod funciona igual, solo sin manchas en la skin
+        }
+        for (Object skin : event.getSkins()) {
+            try {
+                if (accessor.invoke(event, skin) instanceof PlayerRenderer renderer) {
+                    renderer.addLayer(new MudStainsLayer(renderer));
+                }
+            } catch (ReflectiveOperationException | IllegalArgumentException ignored) {
+                // skin no compatible con el accessor: continuar
             }
         }
     }
