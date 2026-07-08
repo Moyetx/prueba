@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "mudcraft:adobe_brick"
+    }
+  },
+  "result": {
+    "id": "mudcraft:adobe_bricks"
+  }
+}

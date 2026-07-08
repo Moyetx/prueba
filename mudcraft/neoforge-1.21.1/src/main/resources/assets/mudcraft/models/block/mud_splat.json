@@ -1,0 +1,19 @@
+{
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": { "t": "mudcraft:block/mud_splat", "particle": "mudcraft:block/mud_splat" },
+  "elements": [
+    {
+      "from": [2, 0, 2],
+      "to": [14, 1, 14],
+      "faces": {
+        "up":    { "texture": "#t" },
+        "down":  { "texture": "#t" },
+        "north": { "texture": "#t" },
+        "south": { "texture": "#t" },
+        "east":  { "texture": "#t" },
+        "west":  { "texture": "#t" }
+      }
+    }
+  ]
+}

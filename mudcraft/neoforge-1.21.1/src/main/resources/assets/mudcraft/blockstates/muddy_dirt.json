@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "wetness=0": { "model": "mudcraft:block/muddy_dirt_0" },
+    "wetness=1": { "model": "mudcraft:block/muddy_dirt_1" },
+    "wetness=2": { "model": "mudcraft:block/muddy_dirt_2" }
+  }
+}

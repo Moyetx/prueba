@@ -1,0 +1,16 @@
+{
+  "block.mudcraft.muddy_dirt": "Muddy Dirt",
+  "block.mudcraft.wet_mud": "Wet Mud",
+  "block.mudcraft.dried_mud": "Dried Mud",
+  "block.mudcraft.adobe_bricks": "Adobe Bricks",
+  "block.mudcraft.mud_splat": "Mud Splat",
+  "item.mudcraft.muddy_dirt": "Muddy Dirt",
+  "item.mudcraft.wet_mud": "Wet Mud",
+  "item.mudcraft.dried_mud": "Dried Mud",
+  "item.mudcraft.adobe_bricks": "Adobe Bricks",
+  "item.mudcraft.mud_ball": "Mud Ball",
+  "item.mudcraft.adobe_brick": "Adobe Brick",
+  "effect.mudcraft.muddy": "Muddy",
+  "entity.mudcraft.mud_ball": "Mud Ball",
+  "itemGroup.mudcraft.main": "Mudcraft"
+}

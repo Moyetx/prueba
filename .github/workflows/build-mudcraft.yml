@@ -35,11 +35,16 @@ jobs:
       - name: Resolve latest loader versions
         run: |
           set -e
-          NEO=$(curl -sf https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml \
-                | grep -oP '(?<=<version>)21\.4\.[0-9]+(?=</version>)' | sort -V | tail -1)
-          echo "NeoForge: $NEO"
+          META=$(curl -sf https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml)
+          NEO=$(echo "$META" | grep -oP '(?<=<version>)21\.4\.[0-9]+(?=</version>)' | sort -V | tail -1)
+          echo "NeoForge 21.4: $NEO"
           if [ -n "$NEO" ]; then
             sed -i "s/^neo_version=.*/neo_version=$NEO/" mudcraft/neoforge/gradle.properties
+          fi
+          NEO121=$(echo "$META" | grep -oP '(?<=<version>)21\.1\.[0-9]+(?=</version>)' | sort -V | tail -1)
+          echo "NeoForge 21.1: $NEO121"
+          if [ -n "$NEO121" ]; then
+            sed -i "s/^neo_version=.*/neo_version=$NEO121/" mudcraft/neoforge-1.21.1/gradle.properties
           fi
           FORGE=$(curl -sf https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml \
                 | grep -oP '(?<=<version>)1\.21\.4-\K[0-9.]+(?=</version>)' | sort -V | tail -1)
@@ -57,6 +62,11 @@ jobs:
         id: forge
         run: gradle build --stacktrace --no-daemon
         working-directory: mudcraft/forge
+
+      - name: Build NeoForge 1.21.1
+        id: neoforge1211
+        run: gradle build --stacktrace --no-daemon
+        working-directory: mudcraft/neoforge-1.21.1
 
       - name: Diagnostics on failure (javap key classes)
         if: failure()
@@ -91,6 +101,7 @@ jobs:
           rm -f mudcraft/dist/*.jar
           cp mudcraft/neoforge/build/libs/mudcraft-neoforge-*.jar mudcraft/dist/ 2>/dev/null || true
           cp mudcraft/forge/build/libs/mudcraft-forge-*.jar mudcraft/dist/ 2>/dev/null || true
+          cp mudcraft/neoforge-1.21.1/build/libs/mudcraft-neoforge-*.jar mudcraft/dist/ 2>/dev/null || true
           ls -la mudcraft/dist/
 
       - name: Upload artifacts
@@ -117,8 +128,9 @@ jobs:
           tag_name: mudcraft-v1.0.0
           name: "Mudcraft 1.0.0 (MC 1.21.4)"
           body: |
-            Mod Mudcraft para Minecraft Java 1.21.4.
-            - `mudcraft-neoforge-*.jar` → para NeoForge
-            - `mudcraft-forge-*.jar` → para Forge
-            Copia el jar de tu loader en la carpeta `mods`.
+            Mod Mudcraft para Minecraft Java.
+            - `mudcraft-neoforge-1.0.0+mc1.21.4.jar` → NeoForge 1.21.4
+            - `mudcraft-neoforge-1.0.0+mc1.21.1.jar` → NeoForge 1.21.1
+            - `mudcraft-forge-1.0.0+mc1.21.4.jar` → Forge 1.21.4
+            Copia el jar de tu loader/versión en la carpeta `mods`.
           files: mudcraft/dist/*.jar
